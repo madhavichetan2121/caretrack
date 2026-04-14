@@ -35,4 +35,14 @@ public class AppointmentService(CareTrackDbContext db) : IAppointmentService
             ScheduledAt = appt.ScheduledAt
         };
     }
+
+    public async Task<bool> CancelAsync(int appointmentId)
+    {
+        var appt = await db.Appointments.FirstOrDefaultAsync(a => a.Id == appointmentId);
+        if (appt == null || appt.IsCanceled)
+            return false;
+        appt.IsCanceled = true;
+        await db.SaveChangesAsync();
+        return true;
+    }
 }
