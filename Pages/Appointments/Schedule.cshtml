@@ -1,0 +1,25 @@
+@page
+@model CareTrack.Web.Pages.Appointments.ScheduleModel
+@{
+    ViewData["Title"] = "Schedule Appointment";
+}
+
+<h1>Schedule Appointment</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Input.PatientId" class="form-label"></label>
+        <select asp-for="Input.PatientId" class="form-select" asp-items="Model.PatientOptions">
+            <option value="">-- Select Patient --</option>
+        </select>
+        <span asp-validation-for="Input.PatientId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.ScheduledAt" class="form-label"></label>
+        <input asp-for="Input.ScheduledAt" class="form-control" type="datetime-local" />
+        <span asp-validation-for="Input.ScheduledAt" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Schedule</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

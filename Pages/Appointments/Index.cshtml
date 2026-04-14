@@ -1,0 +1,25 @@
+@page
+@model CareTrack.Web.Pages.Appointments.IndexModel
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<h1>Upcoming Appointments</h1>
+<a class="btn btn-primary mb-3" asp-page="Schedule">Schedule</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Start Time</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var appt in Model.UpcomingAppointments)
+    {
+        <tr>
+            <td>@appt.PatientName</td>
+            <td>@appt.StartTime.ToString("g")</td>
+        </tr>
+    }
+    </tbody>
+</table>
