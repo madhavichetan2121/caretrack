@@ -49,4 +49,10 @@ app.MapPost("/api/appointments", async (CareTrack.Web.Services.IAppointmentServi
     return created is not null ? Results.Created($"/api/appointments/{created.Id}", created) : Results.BadRequest();
 });
 
+app.MapPost("/api/appointments/{id}/cancel", async (int id, CareTrack.Web.Services.IAppointmentService service) =>
+{
+    var result = await service.CancelAsync(id);
+    return result ? Results.Ok() : Results.NotFound();
+});
+
 app.Run();

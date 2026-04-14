@@ -10,23 +10,25 @@ public class IndexModel(CareTrackDbContext db) : PageModel
 {
     public List<AppointmentViewModel> UpcomingAppointments { get; set; } = new();
 
-    public async Task OnGetAsync()
-    {
-        UpcomingAppointments = await db.Appointments
-            .Include(a => a.Patient)
-            .Where(a => a.ScheduledAt > DateTime.Now)
-            .OrderBy(a => a.ScheduledAt)
-            .Select(a => new AppointmentViewModel
-            {
-                PatientName = a.Patient != null ? a.Patient.Name : "",
-                StartTime = a.ScheduledAt
-            })
-            .ToListAsync();
-    }
+        public async Task OnGetAsync()
+        {
+            UpcomingAppointments = await db.Appointments
+                .Include(a => a.Patient)
+                .Where(a => a.ScheduledAt > DateTime.Now && !a.IsCanceled)
+                .OrderBy(a => a.ScheduledAt)
+                .Select(a => new AppointmentViewModel
+                {
+                    Id = a.Id,
+                    PatientName = a.Patient != null ? a.Patient.Name : "",
+                    StartTime = a.ScheduledAt
+                })
+                .ToListAsync();
+        }
 
     public class AppointmentViewModel
     {
-        public string PatientName { get; set; } = string.Empty;
-        public DateTime StartTime { get; set; }
+            public int Id { get; set; }
+            public string PatientName { get; set; } = string.Empty;
+            public DateTime StartTime { get; set; }
     }
 }
